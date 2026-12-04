@@ -177,4 +177,4 @@ The footer says “Made with W24Labs Free Site Kit” with a link here. It is no
 
 ## Licence
 
-W24Labs Free Site Kit is released under the Apache License 2.0 (see LICENSE and NOTICE). You may use, change and share the code, also commercially. If you share the code itself, LICENSE and NOTICE must go with it. The content you write on your site is yours.
+W24Labs Free Site Kit is released under the Apache License 2.0 (see LICENSE and NOTICE). The kit builds on the [Wi24rd Site Kit](https://github.com/wi24rd-com/Wi24rd-Site-Kit) engine, which is released under MIT. You may use, change and share the code, also commercially. If you share the code itself, LICENSE and NOTICE must go with it. The content you write on your site is yours.

@@ -200,4 +200,4 @@ Footeren siger »Lavet med W24Labs Free Site Kit« med et link hertil. Det er ik
 
 ## Licens
 
-W24Labs Free Site Kit er udgivet under Apache License 2.0 (se LICENSE og NOTICE). Du må bruge, ændre og videregive koden, også kommercielt. Videregiver du selve koden, skal LICENSE og NOTICE følge med. Indholdet, du skriver på din side, er dit.
+W24Labs Free Site Kit er udgivet under Apache License 2.0 (se LICENSE og NOTICE). Kittet bygger på motoren [Wi24rd Site Kit](https://github.com/wi24rd-com/Wi24rd-Site-Kit), som er udgivet under MIT. Du må bruge, ændre og videregive koden, også kommercielt. Videregiver du selve koden, skal LICENSE og NOTICE følge med. Indholdet, du skriver på din side, er dit.

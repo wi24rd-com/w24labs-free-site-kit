@@ -62,6 +62,16 @@ python3 -I build/preview.py 8787                                        # http:/
 
 Du behøver ikke bruge kittets design. Bed Claude om noget helt andet, giv links til sider, du synes er fede, eller tegn siden i hånden, tag et billede med telefonen, og læg det i chatten. Skill'en `hjemmeside-design` fortæller Claude, hvordan en skitse og forbilleder bruges. Lad dig gerne inspirere af andre sider, **men kopiér aldrig et helt design eller andres tekster, billeder og logo.** Løfterne gælder stadig, uanset designet: tests, `build/seo.py --streng`, skærmtesten og kontrast og tilgængelighed skal være i orden, før du udgiver. Eksempelprompts: [Kom i gang](https://w24labs.com/kom-i-gang/#eget-design).
 
+## Skills til Claude
+
+`skills/` indeholder syv Skills – korte vejledninger, som Claude selv slår op i, når opgaven passer: `min-hjemmeside` (ret, vis og udgiv), `hjemmeside-design`, `hjemmeside-tekst`, `hjemmeside-seo`, `hjemmeside-sikkerhed`, `hjemmeside-sundhedstjek` og `huginn-muninn` (til det gratis Mac-program Huginn and Muninn; der er ingen Windows-udgave endnu). `skills/en/` har de samme på engelsk. Installér dem lige efter, at du har hentet kittet, så hjælper de allerede, når du gør siden til din. `huginn-muninn` giver først mening, når siden ligger på Cloudflare.
+
+```bash
+mkdir -p ~/.claude/skills && cp -R skills/da/* ~/.claude/skills/     # Code-fanen i Claude Desktop (Claude Code)
+```
+
+Til chatten i Claude-appen kan de hentes som zip på [Kom i gang](https://w24labs.com/kom-i-gang/#skills) og uploades under Customize → Skills. `skills/` er holdt ude af det, der udgives.
+
 ## SEO
 
 - Hver side har sin egen titel (10–65 tegn) og beskrivelse (50–160 tegn). Det er dem, Google og delinger viser – skriv dem til mennesker.
@@ -69,16 +79,6 @@ Du behøver ikke bruge kittets design. Bed Claude om noget helt andet, giv links
 - `python3 -I build/seo.py --streng` tjekker alle sider og fejler, hvis der mangler noget, hvis hreflang-par ikke peger på hinanden, eller hvis der stadig står `[KLADDE]`. Kør det før første udgivelse.
 - Ny side? Kopiér en eksisterende (fx `ydelser/`), ret titel, beskrivelse, canonical og `og:url`, tilføj den i `assets/sider.json` og i menuen i `partials/`, og kør sitemap og tests.
 - Efter første udgivelse: tilføj sitet i Google Search Console og Bing Webmaster Tools, og indsend `https://dit-domæne/sitemap.xml`.
-
-## Skills til Claude
-
-`skills/` indeholder syv Skills – korte vejledninger, som Claude selv slår op i, når opgaven passer: `min-hjemmeside` (ret, vis og udgiv), `hjemmeside-design`, `hjemmeside-tekst`, `hjemmeside-seo`, `hjemmeside-sikkerhed`, `hjemmeside-sundhedstjek` og `huginn-muninn` (til det gratis Mac-program Huginn and Muninn; der er ingen Windows-udgave endnu). `skills/en/` har de samme på engelsk.
-
-```bash
-mkdir -p ~/.claude/skills && cp -R skills/da/* ~/.claude/skills/     # Code-fanen i Claude Desktop (Claude Code)
-```
-
-Til chatten i Claude-appen kan de hentes som zip på [Kom i gang](https://w24labs.com/kom-i-gang/#skills) og uploades under Customize → Skills. `skills/` er holdt ude af det, der udgives.
 
 ## Skærmtest på telefon, tablet og computer
 

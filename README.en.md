@@ -60,22 +60,22 @@ python3 -I build/preview.py 8787                                          # http
 
 You do not have to use the kit's design. Ask Claude for something completely different, give it links to sites you think are great, or draw the page by hand, take a picture with your phone and put it in the chat. The `website-design` Skill tells Claude how to use a sketch and reference sites. Feel free to be inspired by other sites, **but never copy a whole design or anyone else's text, pictures and logo.** The promises still hold, whatever the design: the tests, `build/seo.py --streng`, the screen test, contrast and accessibility must be in order before you publish. Example prompts: [Get started](https://w24labs.com/en/get-started/#eget-design).
 
-## SEO
-
-- Every page has its own title (10–65 characters) and description (50–160 characters). These are what Google and shares show – write them for people.
-- `python3 -I build/sitemap.py` builds `sitemap.xml` and the page list in `llms.txt`, and updates each page’s structured data so it always matches the text: questions in `.faq` become FAQPage, boxes with `data-ydelse` become Service, and packages with a price in `data-pris` (e.g. `data-pris="1500"`) become Offer.
-- `python3 -I build/seo.py --streng` checks every page and fails if something is missing, if hreflang pairs do not point at each other, or if any `[KLADDE]` text is left. Run it before your first publish.
-- After your first publish: add the site in Google Search Console and Bing Webmaster Tools, and submit `https://your-domain/sitemap.xml`.
-
 ## Skills for Claude
 
-`skills/` holds seven Skills – short guides that Claude looks up by itself when the task fits: `my-website` (change, preview and publish), `website-design`, `website-text`, `website-seo`, `website-security`, `website-health-check` and `huginn-muninn` (for the free Mac app Huginn and Muninn; there is no Windows version yet). `skills/da/` has the same in Danish.
+`skills/` holds seven Skills – short guides that Claude looks up by itself when the task fits: `my-website` (change, preview and publish), `website-design`, `website-text`, `website-seo`, `website-security`, `website-health-check` and `huginn-muninn` (for the free Mac app Huginn and Muninn; there is no Windows version yet). `skills/da/` has the same in Danish. Install them right after you fetch the kit, so they already help when you make the site yours. `huginn-muninn` only makes sense once the site is on Cloudflare.
 
 ```bash
 mkdir -p ~/.claude/skills && cp -R skills/en/* ~/.claude/skills/     # the Code tab in Claude Desktop (Claude Code)
 ```
 
 For the chat in the Claude app, download them as zip files on [Get started](https://w24labs.com/en/get-started/#skills) and upload them under Customize → Skills. `skills/` is kept out of what is published.
+
+## SEO
+
+- Every page has its own title (10–65 characters) and description (50–160 characters). These are what Google and shares show – write them for people.
+- `python3 -I build/sitemap.py` builds `sitemap.xml` and the page list in `llms.txt`, and updates each page’s structured data so it always matches the text: questions in `.faq` become FAQPage, boxes with `data-ydelse` become Service, and packages with a price in `data-pris` (e.g. `data-pris="1500"`) become Offer.
+- `python3 -I build/seo.py --streng` checks every page and fails if something is missing, if hreflang pairs do not point at each other, or if any `[KLADDE]` text is left. Run it before your first publish.
+- After your first publish: add the site in Google Search Console and Bing Webmaster Tools, and submit `https://your-domain/sitemap.xml`.
 
 ## Screen test on phone, tablet and computer
 

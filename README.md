@@ -37,7 +37,7 @@ Kittet er en tom skabelon med pladsholdere – ikke en færdig side.
 
 Mac eller Windows, et Claude-abonnement med Claude-appen på computeren, en gratis konto hos GitHub, Cloudflare og Resend, og et domæne. Værktøjer: git, Node.js (LTS), Python 3 og GitHub CLI (`gh`). På Windows køres kommandoerne i Git Bash, og `py` bruges i stedet for `python3`.
 
-**Vores anbefaling: Claude Desktop.** Promptene er skrevet til Claude, og vi anbefaler Claude-appen til computeren ([hent den her](https://claude.com/download)). Claude Code er bygget ind som fanen Code: du vælger en mappe, og Claude læser filerne, retter dem og kører kommandoer med din tilladelse. Claude Design (designs og prototyper, i beta) ligger også i appen. Code-fanen kræver et betalt abonnement, fx Pro.
+**Vores anbefaling: Claude Desktop.** Promptene er skrevet til Claude, og vi anbefaler Claude-appen til computeren ([hent den her](https://claude.com/download)). Claude Code er bygget ind som fanen Code: du vælger en mappe, og Claude læser filerne, retter dem og kører kommandoer med din tilladelse. Claude Design (designs og prototyper, i beta) ligger også i appen. Code-fanen kræver et betalt abonnement, fx Pro, mens du bygger siden, og når du vil ændre den. Siden kører videre uden. Den aktuelle pris står på [Kom i gang](https://w24labs.com/kom-i-gang/#det-skal-du-bruge).
 
 *Ikke sponsoreret:* Vi er hverken sponsoreret eller betalt af Anthropic (Claude), Cloudflare, GitHub eller Resend. Vi anbefaler dem, fordi det er vores erfaring, at de virker bedst til netop den her opgave.
 
@@ -175,6 +175,10 @@ Slå DNSSEC til, tilføj CAA, SPF og DMARC, og tjek seglene i footeren.
 ## Sikkerhed
 
 Slå to-faktor til på GitHub og Cloudflare. Skriv aldrig adgangskoder, nøgler eller koder i en chat eller i filer – de hører kun hjemme i Cloudflare som secrets.
+
+## Fortæl os, hvordan det gik
+
+Vi bliver vanvittigt glade, hvis du skriver et par linjer om, hvordan installationen og opsætningen gik. Skriv gerne, hvor lang tid det tog, og hvor vant du er til it – fx nybegynder, øvet eller it-professionel – så vi kan fortælle de næste, hvad de kan regne med. Det tager to minutter i kontaktformularen på [w24labs.com](https://w24labs.com/#kontakt).
 
 ## Support og fejl
 

@@ -54,7 +54,7 @@ code, kbd, .mono { font-family: var(--mono); }
 
 /* ── Topbjælken ───────────────────────────────────────────── */
 .top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--linje); }
-.top-in { max-width: var(--max); margin: 0 auto; height: 68px; display: flex; align-items: center; gap: 28px; }
+.top-in { max-width: calc(var(--max) + 48px); /* + gutter, så logo og Kontakt flugter med indholdets kanter */ margin: 0 auto; height: 68px; display: flex; align-items: center; gap: 28px; }
 .logo { display: flex; align-items: center; flex: none; text-decoration: none; }
 .logo img { height: 30px; width: auto; }
 .logo .lys-logo { display: none; }

@@ -35,7 +35,7 @@ The kit is an empty template with placeholders – not a finished site.
 
 Mac or Windows, a Claude subscription with the Claude app on your computer, free accounts with GitHub, Cloudflare and Resend, and a domain. Tools: git, Node.js (LTS), Python 3 and GitHub CLI (`gh`). On Windows, run the commands in Git Bash and use `py` instead of `python3`.
 
-**Our recommendation: Claude Desktop.** The prompts are written for Claude, and we recommend the Claude app for your computer ([download it here](https://claude.com/download)). Claude Code is built in as the Code tab: you pick a folder, and Claude reads the files, changes them and runs commands with your permission. Claude Design (designs and prototypes, in beta) is in the app too. The Code tab needs a paid plan, such as Pro.
+**Our recommendation: Claude Desktop.** The prompts are written for Claude, and we recommend the Claude app for your computer ([download it here](https://claude.com/download)). Claude Code is built in as the Code tab: you pick a folder, and Claude reads the files, changes them and runs commands with your permission. Claude Design (designs and prototypes, in beta) is in the app too. The Code tab needs a paid plan, such as Pro, while you build the site and whenever you want to change it. The site keeps running without it. The current price is on [Get started](https://w24labs.com/en/get-started/#det-skal-du-bruge).
 
 *Not sponsored:* We are neither sponsored nor paid by Anthropic (Claude), Cloudflare, GitHub or Resend. We recommend them because in our experience they work best for exactly this job.
 
@@ -152,6 +152,10 @@ The site worker inserts the beacon on every page itself, but only when the token
 ## DNS security and accounts
 
 Switch on DNSSEC, add CAA, SPF and DMARC, and check the seals in the footer. Switch on two-factor authentication for GitHub and Cloudflare.
+
+## Tell us how it went
+
+We would be thrilled if you wrote a few lines about how installing and setting up went. Please tell us how long it took, and how used you are to IT – for example beginner, experienced or IT professional – so we can tell the next people what to expect. It takes two minutes in the contact form on [w24labs.com](https://w24labs.com/en/#kontakt).
 
 ## Support and bugs
 

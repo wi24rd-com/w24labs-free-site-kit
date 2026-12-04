@@ -29,6 +29,13 @@ description: Write and edit the text on my website (W24Labs Free Site Kit) in cl
 - `llms.txt`: the introduction is the owner's own text (short: what, who, where). The page list is written by `build/sitemap.py`.
 - Keywords, local visibility and Search Console in depth: Skill `website-seo`.
 
+## When the text is moved from an old website
+
+- The owner's own text may be taken along. Rewrite it by the rules here, but keep the facts, and show the owner what you changed.
+- Text the owner did not write themselves (for example from an agency or a supplier) is only taken along if the owner confirms they have the right to it.
+- Fetch only public pages. If a page does not come through (login, JavaScript), ask the owner to put the text in the chat.
+- Keep track of old addresses in FLYTNING.md, so redirects can be set up.
+
 ## Way of working
 
 1. Ask for keywords or an existing text.

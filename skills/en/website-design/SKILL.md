@@ -21,6 +21,7 @@ The kit's design is only a starting point. The owner may ask for something compl
 
 - **A photo of a hand-drawn sketch:** look carefully at the picture, and describe briefly what you see (sections, order, buttons, pictures) before you build. Ask about what you cannot read instead of guessing. Build the structure from the sketch, and use the house rules for colours and fonts unless the owner says otherwise.
 - **Links to sites the owner likes:** open them, and say in your own words what makes them good (layout, space, colours, typography, mood). Take inspiration, but never copy a whole design or their text, pictures, logo and trademarks.
+- **The current website:** fetch the public pages, and describe the layout, colours and fonts. For each picture and for the design, ask whether the owner owns it or has the right to use it; stock photos, bought themes and other people's logos stay behind. Build what the owner confirms on top of the kit, and put redirects (301) from the old addresses in `_redirects` and in FLYTNING.md.
 - **A completely new style:** feel free to make two proposals, and show them in the preview.
 - Whatever the design, the promises still hold: tests and `build/seo.py --streng` pass, the screen test has no errors, contrast, one h1, alt text and no inline scripts. Update the house rules in CLAUDE.md once the owner has chosen.
 

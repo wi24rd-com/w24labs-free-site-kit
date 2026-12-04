@@ -60,6 +60,10 @@ python3 -I build/preview.py 8787                                          # http
 
 You do not have to use the kit's design. Ask Claude for something completely different, give it links to sites you think are great, or draw the page by hand, take a picture with your phone and put it in the chat. The `website-design` Skill tells Claude how to use a sketch and reference sites. Feel free to be inspired by other sites, **but never copy a whole design or anyone else's text, pictures and logo.** The promises still hold, whatever the design: the tests, `build/seo.py --streng`, the screen test, contrast and accessibility must be in order before you publish. Example prompts: [Get started](https://w24labs.com/en/get-started/#eget-design).
 
+### Move your current website
+
+If you already have a website, you can point Claude at it. Claude fetches text, pictures and layout from the pages that are publicly visible and builds them into the kit. Pages behind a login, or built by JavaScript, do not always come through; then you put the text and pictures in the chat yourself. **Take only what you know you have the right to:** your own text is yours, but photos may be licensed to the old agency, and the design may be a bought theme. A webshop, booking, a blog with comments and member login cannot be moved. Claude puts redirects (301) from the old addresses in `_redirects` and lists them in FLYTNING.md, so links and Google results do not break. The prompt is on [Get started](https://w24labs.com/en/get-started/#flyt-side).
+
 ## Skills for Claude
 
 `skills/` holds seven Skills – short guides that Claude looks up by itself when the task fits: `my-website` (change, preview and publish), `website-design`, `website-text`, `website-seo`, `website-security`, `website-health-check` and `huginn-muninn` (for the free Mac app Huginn and Muninn; there is no Windows version yet). `skills/da/` has the same in Danish. Install them right after you fetch the kit, so they already help when you make the site yours. `huginn-muninn` only makes sense once the site is on Cloudflare.

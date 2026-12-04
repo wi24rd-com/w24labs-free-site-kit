@@ -21,6 +21,7 @@ Kittets design er kun et udgangspunkt. Ejeren må gerne bede om noget helt andet
 
 - **Et foto af en skitse i hånden:** se grundigt på billedet, og beskriv kort, hvad du ser (sektioner, rækkefølge, knapper, billeder), før du bygger. Spørg om det, du ikke kan læse, i stedet for at gætte. Byg strukturen efter skitsen, og brug husreglerne til farver og skrifter, medmindre ejeren siger andet.
 - **Links til sider, ejeren kan lide:** åbn dem, og sig med egne ord, hvad der gør dem gode (opbygning, luft, farver, typografi, stemning). Lån det, aldrig deres tekster, billeder, logo eller kendetegn.
+- **Den nuværende hjemmeside:** hent de offentlige sider, og beskriv opbygning, farver og skrifter. Spørg for hvert billede og for designet, om ejeren ejer det eller har ret til at bruge det; stockfotos, købte temaer og andres logoer bliver tilbage. Byg det, ejeren bekræfter, oven på kittet, og læg omdirigeringer (301) fra de gamle adresser i `_redirects` og i FLYTNING.md.
 - **En helt ny stil:** lav gerne to forslag, og vis dem i forhåndsvisningen.
 - Uanset designet gælder løfterne stadig: tests og `build/seo.py --streng` grønne, skærmtest uden fejl, kontrast, én h1, alt-tekster og ingen inline-scripts. Opdatér husreglerne i CLAUDE.md, når ejeren har valgt.
 

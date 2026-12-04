@@ -29,6 +29,13 @@ description: Skriv og ret tekster på min hjemmeside (W24Labs Free Site Kit) på
 - `llms.txt`: indledningen er ejerens egen tekst (kort: hvad, hvem, hvor). Sidelisten skrives af `build/sitemap.py`.
 - Søgeord, lokal synlighed og Search Console i dybden: Skill `hjemmeside-seo`.
 
+## Når teksterne flyttes fra en gammel hjemmeside
+
+- Ejerens egne tekster må tages med. Skriv dem igennem efter reglerne her, men bevar fakta, og vis ejeren, hvad du har ændret.
+- Tekster, ejeren ikke selv har skrevet (fx fra et bureau eller en leverandør), tager du kun med, hvis ejeren bekræfter, at de har ret til dem.
+- Hent kun offentlige sider. Kommer en side ikke med (login, JavaScript), så bed ejeren lægge teksten i chatten.
+- Hold styr på gamle adresser i FLYTNING.md, så der kan laves omdirigeringer.
+
 ## Arbejdsgang
 
 1. Spørg efter stikord eller en eksisterende tekst.

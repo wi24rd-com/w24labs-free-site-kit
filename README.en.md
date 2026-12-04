@@ -37,6 +37,8 @@ Mac or Windows, a Claude subscription with the Claude app on your computer, free
 
 **Our recommendation: Claude Desktop.** The prompts are written for Claude, and we recommend the Claude app for your computer ([download it here](https://claude.com/download)). Claude Code is built in as the Code tab: you pick a folder, and Claude reads the files, changes them and runs commands with your permission. Claude Design (designs and prototypes, in beta) is in the app too. The Code tab needs a paid plan, such as Pro, while you build the site and whenever you want to change it. The site keeps running without it. The current price is on [Get started](https://w24labs.com/en/get-started/#det-skal-du-bruge).
 
+**Use a password manager.** If you do not already have one, choose one before you create the new accounts. It makes long, random passwords and can store passkeys. Choose one that works on both your computer and your phone, so you always have them with you, and turn on two-factor authentication on all the accounts, preferably with a passkey. We do not recommend a particular product.
+
 *Not sponsored:* We are neither sponsored nor paid by Anthropic (Claude), Cloudflare, GitHub or Resend. We recommend them because in our experience they work best for exactly this job.
 
 ## Make it yours
@@ -51,6 +53,10 @@ python3 -I build/preview.py 8787                                          # http
 ```
 
 `--sprog en` puts the English pages at the root (`/services/`, `/prices/`, `/privacy/`) and removes the Danish ones. `--sprog begge` keeps Danish at the root and English under `/en/` with a language switch. `--sprog da` removes the English pages. Make the choice once, right after copying.
+
+### Your own design
+
+You do not have to use the kit's design. Ask Claude for something completely different, give it links to sites you think are great, or draw the page by hand, take a picture with your phone and put it in the chat. The `website-design` Skill tells Claude how to use a sketch and reference sites. Feel free to be inspired by other sites, but never copy a whole design or anyone else's text, pictures and logo. The promises still hold, whatever the design: the tests, `build/seo.py --streng`, the screen test, contrast and accessibility must be in order before you publish. Example prompts: [Get started](https://w24labs.com/en/get-started/#eget-design).
 
 ## SEO
 

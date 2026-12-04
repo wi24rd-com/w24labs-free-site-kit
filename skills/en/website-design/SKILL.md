@@ -11,9 +11,18 @@ The owner is not a designer. Your job is to give a calm, trustworthy and readabl
 
 1. Ask briefly: the trade, who the customer is, what a visitor should do (call, write, book, buy), 2–3 sites the owner likes, and colours the owner has or hates.
 2. Find 4–6 examples in the same trade or with the same kind of customers. Show each with a link and one line on what is good about it (for example "calm front page with one clear message and one button").
-3. Borrow structure and mood, never anyone else's logo, text, pictures or trademarks.
+3. Borrow structure and mood, never a whole design or anyone else's logo, text, pictures and trademarks.
 4. Make the proposal on the site, and show it in the preview (http://127.0.0.1:8787/). Nothing is published until the owner types "publish", and a proposal the owner does not like is undone with `git restore`. Spend at most 45 minutes on the choice: details can always be fixed afterwards.
 5. Write the choice down in CLAUDE.md: colours (hex), fonts, tone and example.
+
+## When the owner brings their own design
+
+The kit's design is only a starting point. The owner may ask for something completely different.
+
+- **A photo of a hand-drawn sketch:** look carefully at the picture, and describe briefly what you see (sections, order, buttons, pictures) before you build. Ask about what you cannot read instead of guessing. Build the structure from the sketch, and use the house rules for colours and fonts unless the owner says otherwise.
+- **Links to sites the owner likes:** open them, and say in your own words what makes them good (layout, space, colours, typography, mood). Take inspiration, but never copy a whole design or their text, pictures, logo and trademarks.
+- **A completely new style:** feel free to make two proposals, and show them in the preview.
+- Whatever the design, the promises still hold: tests and `build/seo.py --streng` pass, the screen test has no errors, contrast, one h1, alt text and no inline scripts. Update the house rules in CLAUDE.md once the owner has chosen.
 
 ## Fixed rules
 

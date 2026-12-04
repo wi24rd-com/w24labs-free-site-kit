@@ -39,6 +39,8 @@ Mac eller Windows, et Claude-abonnement med Claude-appen på computeren, en grat
 
 **Vores anbefaling: Claude Desktop.** Promptene er skrevet til Claude, og vi anbefaler Claude-appen til computeren ([hent den her](https://claude.com/download)). Claude Code er bygget ind som fanen Code: du vælger en mappe, og Claude læser filerne, retter dem og kører kommandoer med din tilladelse. Claude Design (designs og prototyper, i beta) ligger også i appen. Code-fanen kræver et betalt abonnement, fx Pro, mens du bygger siden, og når du vil ændre den. Siden kører videre uden. Den aktuelle pris står på [Kom i gang](https://w24labs.com/kom-i-gang/#det-skal-du-bruge).
 
+**Brug en password manager.** Har du ikke allerede en, så vælg en, før du opretter de nye konti. Den laver lange, tilfældige adgangskoder og kan gemme passkeys. Vælg en, der virker på både din computer og din telefon, så du altid har dem med, og slå to-faktor til på alle kontiene, gerne med en passkey. Vi anbefaler ikke et bestemt produkt.
+
 *Ikke sponsoreret:* Vi er hverken sponsoreret eller betalt af Anthropic (Claude), Cloudflare, GitHub eller Resend. Vi anbefaler dem, fordi det er vores erfaring, at de virker bedst til netop den her opgave.
 
 ## Gør den til din
@@ -53,6 +55,10 @@ python3 -I build/preview.py 8787                                        # http:/
 ```
 
 `--sprog begge` giver dansk i roden og engelsk under `/en/` med et sprogskift i topbjælken. `--sprog da` fjerner de engelske sider. `--sprog en` lægger de engelske sider i roden (`/services/`, `/prices/`, `/privacy/`) og fjerner de danske. Valget træffes én gang, lige efter kopieringen.
+
+### Dit eget design
+
+Du behøver ikke bruge kittets design. Bed Claude om noget helt andet, giv links til sider, du synes er fede, eller tegn siden i hånden, tag et billede med telefonen, og læg det i chatten. Skill'en `hjemmeside-design` fortæller Claude, hvordan en skitse og forbilleder bruges. Lad dig gerne inspirere af andre sider, men kopiér aldrig et helt design eller andres tekster, billeder og logo. Løfterne gælder stadig, uanset designet: tests, `build/seo.py --streng`, skærmtesten og kontrast og tilgængelighed skal være i orden, før du udgiver. Eksempelprompts: [Kom i gang](https://w24labs.com/kom-i-gang/#eget-design).
 
 ## SEO
 

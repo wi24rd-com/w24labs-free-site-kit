@@ -15,6 +15,15 @@ Ejeren er ikke designer. Din opgave er at give et roligt, troværdigt og læsbar
 4. Lav forslaget på siden, og vis det i forhåndsvisningen (http://127.0.0.1:8787/). Intet er udgivet, før ejeren skriver "udgiv", og et forslag, ejeren ikke kan lide, fortrydes med `git restore`. Brug højst 45 minutter på valget: detaljer kan altid rettes bagefter.
 5. Skriv valget ned i CLAUDE.md: farver (hex), skrifter, tone og forbillede.
 
+## Når ejeren kommer med sit eget design
+
+Kittets design er kun et udgangspunkt. Ejeren må gerne bede om noget helt andet.
+
+- **Et foto af en skitse i hånden:** se grundigt på billedet, og beskriv kort, hvad du ser (sektioner, rækkefølge, knapper, billeder), før du bygger. Spørg om det, du ikke kan læse, i stedet for at gætte. Byg strukturen efter skitsen, og brug husreglerne til farver og skrifter, medmindre ejeren siger andet.
+- **Links til sider, ejeren kan lide:** åbn dem, og sig med egne ord, hvad der gør dem gode (opbygning, luft, farver, typografi, stemning). Lån det, aldrig deres tekster, billeder, logo eller kendetegn.
+- **En helt ny stil:** lav gerne to forslag, og vis dem i forhåndsvisningen.
+- Uanset designet gælder løfterne stadig: tests og `build/seo.py --streng` grønne, skærmtest uden fejl, kontrast, én h1, alt-tekster og ingen inline-scripts. Opdatér husreglerne i CLAUDE.md, når ejeren har valgt.
+
 ## Faste regler
 
 - **Farver:** højst én accentfarve plus sort, hvid og grå. Sæt dem som CSS-variabler i :root i assets/site.css. Ret variablerne, ikke hver enkelt regel.

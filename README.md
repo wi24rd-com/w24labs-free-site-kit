@@ -149,6 +149,12 @@ Slå DNSSEC til, tilføj CAA, SPF og DMARC, og tjek seglene i footeren.
 
 Slå to-faktor til på GitHub og Cloudflare. Skriv aldrig adgangskoder, nøgler eller koder i en chat eller i filer – de hører kun hjemme i Cloudflare som secrets.
 
+## Support og fejl
+
+En AI svarer aldrig helt ens to gange. Derfor kan et trin se lidt anderledes ud hos dig end hos andre, selvom resultatet ender næsten det samme. Kittet er gratis og kommer uden support. Går noget galt, så bed din AI om at finde og rette fejlen – det er også det første, vi selv ville gøre. Har du spørgsmål, så stil dem til din AI først; den kan læse hele projektet.
+
+Har du fået en prompt til at virke bedre, eller ved du, hvad der kunne have været bedre, må du meget gerne sende os det via kontaktformularen på [w24labs.com](https://w24labs.com/#kontakt). Fejl i selve koden kan du melde under [Issues](https://github.com/wi24rd-com/w24labs-free-site-kit/issues).
+
 ## Kreditering
 
 Footeren siger »Lavet med W24Labs Free Site Kit« med et link hertil. Det er ikke et krav, men lad den gerne stå: hver side, der viser linjen, hjælper med at udbrede metoden – sider uden server, PHP og plugins, der er sikre fra start – og dermed med at gøre internettet lidt mere sikkert.

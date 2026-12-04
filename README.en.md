@@ -126,6 +126,12 @@ The site worker inserts the beacon on every page itself, but only when the token
 
 Switch on DNSSEC, add CAA, SPF and DMARC, and check the seals in the footer. Switch on two-factor authentication for GitHub and Cloudflare.
 
+## Support and bugs
+
+An AI never answers exactly the same way twice. So a step can look a little different for you than for others, even if the result ends up nearly the same. The kit is free and comes without support. If something goes wrong, ask your AI to find and fix the problem – that is also the first thing we would do. If you have questions, ask your AI first; it can read the whole project.
+
+If you have made a prompt work better, or know what could have been better, you are very welcome to send it to us through the contact form on [w24labs.com](https://w24labs.com/en/#kontakt). You can report bugs in the code itself under [Issues](https://github.com/wi24rd-com/w24labs-free-site-kit/issues).
+
 ## Credit
 
 The footer says “Made with W24Labs Free Site Kit” with a link here. It is not a requirement, but please leave it: every site that shows the line helps spread the method – sites without a server, PHP or plugins, secure from the start – and so helps make the internet a little more secure.

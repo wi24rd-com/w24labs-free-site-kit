@@ -1,0 +1,2 @@
+// Sætter temaet, før siden tegnes (ingen blink). Valget huskes i localStorage; ellers følges systemets indstilling.
+(function () { try { var t = localStorage.getItem('tema'); if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'moerk' : 'lys'; if (t === 'moerk') document.documentElement.setAttribute('data-tema', 'moerk'); } catch (e) {} document.documentElement.classList.add('js'); })();

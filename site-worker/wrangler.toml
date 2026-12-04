@@ -1,0 +1,83 @@
+# Site-Workeren for eksempel.dk: Workers Static Assets + router (Wi24rd Site Kit, startudgave).
+# Pladsholdere udfyldes med `python3 -I build/opsaet.py --domaene ... --navn ... --mail ...` og README.md, »Læg siden på Cloudflare« (KV-id'er).
+# Workers Builds: Root directory = site-worker, Deploy command `npx wrangler deploy`.
+# Ingen hemmeligheder i denne fil. Secrets sættes af ejeren selv i dashboardet (Worker → Settings → Variables and Secrets):
+#   TURNSTILE_SECRET (fra ejerens Turnstile-widget), RESEND_API_KEY (fra Resend) og BESKED_TIL (ejerens egen mailadresse).
+name = "eksempel-site"
+main = "index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+# Domænet ligger i samme Cloudflare-konto; wrangler opretter DNS og certifikat for custom domains selv.
+# Er domænet ikke aktivt endnu (fx .dk på vej): sæt workers_dev = true midlertidigt, og kommentér routes ud.
+routes = [{ pattern = "eksempel.dk", custom_domain = true }, { pattern = "www.eksempel.dk", custom_domain = true }]
+
+[observability]
+enabled = true
+
+# CPU-loft pr. kald, så en løbsk løkke ikke koster.
+[limits]
+cpu_ms = 2000
+
+# Hele repoet er asset-mappen; ../.assetsignore holder alt andet end sitet ude (functions/, site-worker/, Markdown, konfiguration …).
+[assets]
+directory = ".."
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+# Workeren kører først på HTML-sider, /*/index.md og /api/* – resten serveres direkte fra kanten (gratis).
+run_worker_first = [
+  "/*",
+  "!/assets/*",
+  "!/partials/*",
+  "!/sw.js",
+  "!/manifest.webmanifest",
+  "!/robots.txt",
+  "!/sitemap.xml",
+  "!/llms.txt",
+  "!/favicon.ico",
+]
+
+[vars]
+MILJOE = "production"
+# Turnstile på kontaktformularen: det offentlige site-key fra ejerens egen widget (værtsnavne: domænet og www).
+# I produktion er formularen lukket (503), indtil TURNSTILE_SECRET er sat (functions/_lib/vaern.js).
+TURNSTILE_SITEKEY = "<TURNSTILE_SITEKEY>"
+# Afsender på mails. Domænet skal være verificeret i Resend.
+BESKED_FRA = "Eksempel ApS <hej@eksempel.dk>"
+# WEB_ANALYTICS_TOKEN = "<32 hex-tegn fra Cloudflare Web Analytics>"   # beaconen indsættes kun, når den er sat (cookiefri)
+
+# Tælleværket (sidevisninger, Markdown-hentninger og fejl). Datasættet oprettes ved første skrivning. Gratis på Free-planen.
+[[analytics_engine_datasets]]
+binding = "TAEL"
+dataset = "eksempel_taelle"
+
+# Afventende kontaktbeskeder (dobbelt opt-in, 24 timer). Opret med: npx wrangler kv namespace create bekraeft
+[[kv_namespaces]]
+binding = "BEKRAEFT"
+id = "<KV_ID>"
+
+# 5 forsøg pr. IP (IPv6: pr. /64) pr. minut. namespace_id er et frit valgt tal pr. Cloudflare-konto.
+[[ratelimits]]
+name = "SKRIV_LOFT"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+[previews.vars]
+MILJOE = "preview"
+TURNSTILE_SITEKEY = "<TURNSTILE_SITEKEY>"
+BESKED_FRA = "Eksempel ApS <hej@eksempel.dk>"
+
+# Opret med: npx wrangler kv namespace create bekraeft --preview
+[[previews.kv_namespaces]]
+binding = "BEKRAEFT"
+id = "<KV_PREVIEW_ID>"
+
+[[previews.ratelimits]]
+name = "SKRIV_LOFT"
+namespace_id = "1002"
+simple = { limit = 5, period = 60 }
+
+[[previews.analytics_engine_datasets]]
+binding = "TAEL"
+dataset = "eksempel_taelle_preview"

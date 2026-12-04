@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://eksempel.dk/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://eksempel.dk/"/><xhtml:link rel="alternate" hreflang="en" href="https://eksempel.dk/en/"/></url>
+  <url><loc>https://eksempel.dk/priser/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://eksempel.dk/priser/"/><xhtml:link rel="alternate" hreflang="en" href="https://eksempel.dk/en/prices/"/></url>
+  <url><loc>https://eksempel.dk/privatliv/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://eksempel.dk/privatliv/"/><xhtml:link rel="alternate" hreflang="en" href="https://eksempel.dk/en/privacy/"/></url>
+  <url><loc>https://eksempel.dk/ydelser/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://eksempel.dk/ydelser/"/><xhtml:link rel="alternate" hreflang="en" href="https://eksempel.dk/en/services/"/></url>
+  <url><loc>https://eksempel.dk/en/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://eksempel.dk/"/><xhtml:link rel="alternate" hreflang="en" href="https://eksempel.dk/en/"/></url>
+  <url><loc>https://eksempel.dk/en/prices/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://eksempel.dk/priser/"/><xhtml:link rel="alternate" hreflang="en" href="https://eksempel.dk/en/prices/"/></url>
+  <url><loc>https://eksempel.dk/en/privacy/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://eksempel.dk/privatliv/"/><xhtml:link rel="alternate" hreflang="en" href="https://eksempel.dk/en/privacy/"/></url>
+  <url><loc>https://eksempel.dk/en/services/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="da" href="https://eksempel.dk/ydelser/"/><xhtml:link rel="alternate" hreflang="en" href="https://eksempel.dk/en/services/"/></url>
+</urlset>

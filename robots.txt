@@ -1,0 +1,15 @@
+# eksempel.dk – alt må læses, også af AI-crawlere, der opfører sig ordentligt.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://eksempel.dk/sitemap.xml
+# Til agenter: /llms.txt (oversigt), /llms-full.txt (alle sider som Markdown), og hver side som /<sti>/index.md

@@ -1,0 +1,126 @@
+# W24Labs Free Site Kit
+
+*English: see [README.en.md](README.en.md).*
+
+En gratis skabelon til din egen hjemmeside på Cloudflare. Bygget på Wi24rd Site Kit – samme motor som [w24labs.com](https://w24labs.com/) – men uden indhold: du gør den til din egen med Claude. Ingen server at passe, ingen PHP, ingen plugins og intet CMS – du ændrer siden ved at skrive til en AI, hvad du ønsker, og ser ændringen, før den går live.
+
+**Den nemmeste vej:** [Kom i gang](https://w24labs.com/kom-i-gang/) har færdige prompts, du sætter ind i Claude én ad gangen. De følger trinnene herunder.
+**Se den først:** [demo.w24labs.com](https://demo.w24labs.com/) viser kittet, præcis som det ser ud, før du gør det til dit eget.
+
+- Én Cloudflare Worker serverer siderne. En lille middleware sætter fælles topbar og footer ind med HTMLRewriter (intet byggetrin).
+- Dansk, engelsk eller begge dele: du vælger ved opsætningen.
+- SEO er bygget ind fra start: titler, beskrivelser, canonical, hreflang, delingskort, sitemap, struktureret data og et tjek, der fanger fejl før udgivelse.
+- Sikkerhedsheadere (HSTS, CSP, nosniff m.fl.) er slået til fra start, og footeren viser live-segl for DNSSEC, CAA, SPF og DMARC.
+- Kontaktformular med Turnstile og dobbelt opt-in: beskeden sendes som mail via Resend til ejeren, først når afsenderen har bekræftet sin mail.
+- Hver side kan hentes som Markdown af AI-agenter (`Accept: text/markdown` eller `/<sti>/index.md`), og fejl svarer struktureret (RFC 9457).
+
+## Hvad kittet består af
+
+Kittet er en tom skabelon med pladsholdere – ikke en færdig side.
+
+- **Sider:** forside (hero, ydelser, om, spørgsmål, kontaktformular), **Ydelser** (en boks pr. ydelse med »det får du«, forløb og afslutning), **Priser** (tre pakker, momsnote og spørgsmål om pris), privatliv, 404 og offline. Fælles topbar med sprogskift og footer.
+- **Sprog:** hver side findes på dansk (i roden) og engelsk (under `/en/`). Ved opsætningen vælger du begge, kun dansk eller kun engelsk.
+- **Tekst:** pladsholdere markeret `[KLADDE]`, som skrives om med dine egne fakta. Privatlivsteksten og forklaringen ved kontaktformularen er skrevet på forhånd på begge sprog.
+- **Billeder:** kun pladsholdere (logo med et »E«, delingsbillede og favicons). Ingen fotos.
+- **Skrifter:** Inter og JetBrains Mono, selvhostet, med deres licenser (SIL OFL) i `assets/fonts/`.
+- **SEO:** fuldt `<head>` på hver side (titel, beskrivelse, canonical, hreflang, Open Graph og Twitter-kort), sitemap.xml med sprogpar, robots.txt, llms.txt til AI-søgning, brødkrummer som struktureret data og automatisk FAQ-, ydelses- og prisdata (schema.org) bygget ud fra teksten på siden.
+- **Cloudflare Web Analytics:** cookiefri besøgsstatistik, der slår til, når du har sat dit token (se nedenfor).
+- **Motoren:** én Cloudflare Worker, sikkerhedsheadere, Markdown til AI-agenter og strukturerede fejl.
+- **Kontaktformularen:** Turnstile, dobbelt opt-in, mail via Resend, højst 5 forsøg i minuttet, ubekræftede beskeder slettes efter 24 timer.
+- **Målinger:** live-segl for DNSSEC, CAA, SPF og DMARC og linjen »Siden kom til dig fra …«.
+- **Værktøjer:** `build/opsaet.py`, `build/preview.py`, `build/sitemap.py`, `build/seo.py`, `bump.sh` og 23 tests.
+
+## Det skal du bruge
+
+Mac eller Windows, et Claude-abonnement med Claude-appen på computeren, en gratis konto hos GitHub, Cloudflare og Resend, og et domæne. Værktøjer: git, Node.js (LTS), Python 3 og GitHub CLI (`gh`). På Windows køres kommandoerne i Git Bash, og `py` bruges i stedet for `python3`.
+
+## Gør den til din
+
+```bash
+git clone --depth 1 https://github.com/wi24rd-com/w24labs-free-site-kit ~/Hjemmeside/firma.dk
+cd ~/Hjemmeside/firma.dk && rm -rf .git                                 # din egen kopi uden vores historik
+python3 -I build/opsaet.py --domaene firma.dk --navn "Firma ApS" --sprog begge   # eller --sprog da / --sprog en
+python3 -I build/sitemap.py && sh bump.sh
+cd site-worker && npm test && cd ..
+python3 -I build/preview.py 8787                                        # http://127.0.0.1:8787/
+```
+
+`--sprog begge` giver dansk i roden og engelsk under `/en/` med et sprogskift i topbjælken. `--sprog da` fjerner de engelske sider. `--sprog en` lægger de engelske sider i roden (`/services/`, `/prices/`, `/privacy/`) og fjerner de danske. Valget træffes én gang, lige efter kopieringen.
+
+## SEO
+
+- Hver side har sin egen titel (10–65 tegn) og beskrivelse (50–160 tegn). Det er dem, Google og delinger viser – skriv dem til mennesker.
+- `python3 -I build/sitemap.py` bygger `sitemap.xml` og sidelisten i `llms.txt` og opdaterer sidernes strukturerede data, så den altid passer med teksten: spørgsmål i `.faq` bliver til FAQPage, bokse med `data-ydelse` til Service, og pakker med en pris i `data-pris` (fx `data-pris="1500"`) til Offer.
+- `python3 -I build/seo.py --streng` tjekker alle sider og fejler, hvis der mangler noget, hvis hreflang-par ikke peger på hinanden, eller hvis der stadig står `[KLADDE]`. Kør det før første udgivelse.
+- Ny side? Kopiér en eksisterende (fx `ydelser/`), ret titel, beskrivelse, canonical og `og:url`, tilføj den i `assets/sider.json` og i menuen i `partials/`, og kør sitemap og tests.
+- Efter første udgivelse: tilføj sitet i Google Search Console og Bing Webmaster Tools, og indsend `https://dit-domæne/sitemap.xml`.
+
+## Husk: sådan udgiver du
+
+Det her er hverdagen, når siden kører. Gem afsnittet – og spring ingen trin over.
+
+1. **Skriv til Claude**, hvad du vil have ændret, i almindelige ord.
+2. **Se ændringen først** i forhåndsvisningen på din egen computer (`http://127.0.0.1:8787/`). Intet er udgivet endnu.
+3. **Skriv »udgiv«**, når du er tilfreds. Claude kører tests og SEO-tjek, gemmer ændringen i git og sender den til dit private GitHub-repo. Cloudflare henter den derfra og lægger siden ud på et minut eller to.
+4. **Tjek den rigtige side** bagefter. Er noget galt, så bed Claude om at rulle den seneste ændring tilbage og udgive igen.
+
+Og husk altid:
+
+- **Hemmeligheder taster du selv** i Cloudflare (Worker → Settings → Variables and Secrets) – aldrig i chatten, i en fil eller i git. Claude beder dig om det, når der er brug for det.
+- **Cloudflare får kun adgang til ét repo**: det til din side. Vælg »Only select repositories«, når du forbinder GitHub.
+- **Repoet er privat**, og to-faktor er slået til på GitHub og Cloudflare.
+- **Kun det, du siger god for, kommer ud.** Claude udgiver aldrig uden at du har skrevet »udgiv«.
+
+## Læg siden på Cloudflare
+
+1. Privat GitHub-repo: `git init -b main && git add -A && git commit -m "Første udgave"` og `gh repo create firma.dk --private --source . --push`.
+2. `cd site-worker && npx wrangler login`, derefter `npx wrangler kv namespace create bekraeft` og `npx wrangler kv namespace create bekraeft --preview`. Sæt de to id'er i `wrangler.toml`.
+3. Cloudflare → Workers & Pages → Create → Import a repository. Giv Cloudflares GitHub-app adgang til kun dette repo. *Root directory* `site-worker`, deploy-kommando `npx wrangler deploy`. Custom domains står i `wrangler.toml`; wrangler opretter DNS og certifikat. Er domænet ikke aktivt endnu: sæt `workers_dev = true` midlertidigt, og kommentér `routes` ud.
+
+## Cloudflare Web Analytics
+
+Cookiefri besøgsstatistik fra Cloudflare: ingen cookies, ingen localStorage og ingen IP-adresser gemt, så der skal ikke være et cookiebanner.
+
+1. Cloudflare → Analytics & Logs → Web Analytics → Add a site. Skriv dit domæne, og vælg den manuelle opsætning med et JavaScript-snippet.
+2. Kopiér tokenet fra snippet'et (32 tegn efter `"token":`). Det er offentligt – det er ikke en hemmelighed.
+3. Sæt det i `site-worker/wrangler.toml` under `[vars]`: `WEB_ANALYTICS_TOKEN = "…"`, og udgiv.
+
+Site-workeren sætter selv beaconen ind på alle sider, men kun når tokenet er sat, og kun i produktion – ikke i previews. CSP'en tillader den allerede. Privatlivssiden fortæller det på begge sprog.
+
+## Kontaktformularen
+
+1. Cloudflare → Turnstile → Add widget (værtsnavne: domænet og www). Det offentlige site-key sættes som `TURNSTILE_SITEKEY` under `[vars]` og `[previews.vars]`.
+2. Resend: verificér domænet, og sæt `BESKED_FRA`.
+3. Secrets taster du selv i Cloudflare (Worker → Settings → Variables and Secrets): `TURNSTILE_SECRET`, `RESEND_API_KEY` og `BESKED_TIL` (din egen mail). Indtil `TURNSTILE_SECRET` er sat, er formularen lukket.
+
+## Struktur
+
+```
+index.html, en/                Forsiden på dansk og engelsk
+ydelser/, en/services/         Sideskabelon: ydelser
+priser/, en/prices/            Sideskabelon: priser
+privatliv/, en/privacy/        Privatliv (dataansvarlig udfyldes)
+404.html, offline.html         Fejlside (begge sprog i én fil) og offline-side
+partials/                      topbar, sidenav og footer pr. sprog (.da.html / .en.html) – sættes ind af site-workeren
+assets/                        site.css (farver i :root), site.js, kontakt.js, tema.js, sider.json (sidekort og sprogpar), fonts/, img/
+functions/_lib/                Middlewaren: side.js, sprog.js, headers.js, markdown.js, fejl.js, tael.js, ip.js, vaern.js, bekraeft.js, besked.js
+functions/api/                 kant.js, segl.js, kontakt.js, bekraeft.js
+site-worker/                   Site-workeren (router, wrangler.toml, tests)
+build/                         opsaet.py, preview.py, sitemap.py, seo.py
+```
+
+## DNS-sikkerhed
+
+Slå DNSSEC til, tilføj CAA, SPF og DMARC, og tjek seglene i footeren.
+
+## Sikkerhed
+
+Slå to-faktor til på GitHub og Cloudflare. Skriv aldrig adgangskoder, nøgler eller koder i en chat eller i filer – de hører kun hjemme i Cloudflare som secrets.
+
+## Kreditering
+
+Footeren siger »Lavet med W24Labs Free Site Kit« med et link hertil. Det er ikke et krav, men lad den gerne stå: hver side, der viser linjen, hjælper med at udbrede metoden – sider uden server, PHP og plugins, der er sikre fra start – og dermed med at gøre internettet lidt mere sikkert.
+
+## Licens
+
+W24Labs Free Site Kit er udgivet under Apache License 2.0 (se LICENSE og NOTICE). Du må bruge, ændre og videregive koden, også kommercielt. Videregiver du selve koden, skal LICENSE og NOTICE følge med. Indholdet, du skriver på din side, er dit.

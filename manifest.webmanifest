@@ -1,0 +1,2 @@
+{ "name": "Eksempel ApS", "short_name": "Eksempel ApS", "description": "[KLADDE] Kort beskrivelse af Eksempel ApS.", "start_url": "/", "display": "standalone", "background_color": "#070a09", "theme_color": "#070a09", "lang": "da",
+  "icons": [ { "src": "/assets/img/fav-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "/assets/img/fav-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" } ] }

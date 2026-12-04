@@ -1,0 +1,1 @@
+# Workers Static Assets tillader kun relative stier her – ingen domæner. www → eksempel.dk klares i site-worker/index.js.

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offline · Eksempel ApS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070a09">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/fav-32.png">
+<style>
+/* Virker også uden site.css i cachen */
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #070a09; color: #fff; font-family: Inter, system-ui, sans-serif; text-align: center; padding: 2rem; box-sizing: border-box; }
+.off { max-width: 32rem; }
+.off .etiket { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: #3ee8b5; margin: 0 0 .8rem; }
+.off h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; margin: 0 0 1rem; letter-spacing: -.02em; }
+.off p { color: rgba(255,255,255,.76); line-height: 1.6; margin: 0 0 1.2rem; }
+.off a.knap { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; background: #3ee8b5; color: #070a09; font-weight: 700; text-decoration: none; }
+.off svg { width: 3rem; height: 3rem; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<main class="off" id="indhold">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#3ee8b5" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9zM3 12h18M12 3v18"/><path d="M4 4l16 16" stroke="#ff7a6b"/></svg>
+  <p class="etiket">Offline</p>
+  <h1>Ingen forbindelse lige nu.</h1>
+  <p>Siden kunne ikke hentes, og den ligger ikke i din browsers cache. Tjek forbindelsen, og prøv igen – intet er gemt om dig undervejs.</p>
+  <p lang="en"><i>No connection. The page could not be fetched and is not in your browser’s cache. Check the connection and try again.</i></p>
+  <p><a class="knap" href="">Prøv igen · Try again</a></p>
+</main>
+</body>
+</html>

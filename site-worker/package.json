@@ -1,0 +1,15 @@
+{
+  "name": "eksempel-site",
+  "private": true,
+  "type": "module",
+  "description": "eksempel.dk as one Cloudflare Worker with Static Assets (Wi24rd Site Kit).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler preview",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.154.0"
+  }
+}

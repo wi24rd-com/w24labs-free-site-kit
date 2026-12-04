@@ -1,0 +1,20 @@
+# Eksempel ApS
+
+> [KLADDE] One or two sentences in plain English: what Eksempel ApS offers, to whom and where. Only facts the owner has given.
+
+Every HTML page is also served as Markdown: send `Accept: text/markdown` or append `index.md` to the page address. Errors answer as RFC 9457 problem details when the client asks for JSON. All public pages in one file: `https://eksempel.dk/llms-full.txt`. The site runs on W24Labs Free Site Kit (Cloudflare Workers + Static Assets).
+
+## Pages
+
+- [Eksempel ApS – (KLADDE) kort beskrivelse af, hvad I tilbyder (Danish)](https://eksempel.dk/): [KLADDE] Én til to sætninger om, hvad Eksempel ApS tilbyder, til hvem og hvor. Ca. 120–155 tegn.
+- [Priser · Eksempel ApS (Danish)](https://eksempel.dk/priser/): [KLADDE] Priser hos Eksempel ApS: hvad hver pakke koster, og hvad der er med. Ingen skjulte gebyrer. Ca. 120–155 tegn.
+- [Privatliv · Eksempel ApS (Danish)](https://eksempel.dk/privatliv/): Hvad eksempel.dk gemmer om dig: ingenting. Ingen cookies, ingen sporing på tværs af sider, og skrifterne ligger på sitet selv.
+- [Ydelser · Eksempel ApS (Danish)](https://eksempel.dk/ydelser/): [KLADDE] Hvad Eksempel ApS hjælper med: kort om hver ydelse, hvem den er til, og hvad du får. Ca. 120–155 tegn.
+- [Eksempel ApS – (KLADDE) short description of what you offer (English)](https://eksempel.dk/en/): [KLADDE] One or two sentences on what Eksempel ApS offers, to whom and where. About 120–155 characters.
+- [Prices · Eksempel ApS (English)](https://eksempel.dk/en/prices/): [KLADDE] Prices at Eksempel ApS: what each package costs and what is included. No hidden fees. About 120–155 characters.
+- [Privacy · Eksempel ApS (English)](https://eksempel.dk/en/privacy/): What eksempel.dk stores about you: nothing. No cookies, no cross-site tracking, and the fonts are hosted on the site itself.
+- [Services · Eksempel ApS (English)](https://eksempel.dk/en/services/): [KLADDE] What Eksempel ApS helps with: a short note on each service, who it is for, and what you get. About 120–155 characters.
+
+## Contact
+
+Email hej@eksempel.dk, or the contact form on https://eksempel.dk/#kontakt (English: https://eksempel.dk/en/#contact) (double opt-in: the message is passed on once the sender confirms via an emailed link).

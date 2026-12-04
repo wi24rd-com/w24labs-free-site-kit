@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.png" width="100%" alt="W24Labs Free Site Kit – Your website. Run by a prompt. Serverless, secure by design, free."></p>
+
 # W24Labs Free Site Kit
 
 *Dansk: se [README.md](README.md).*
@@ -51,6 +53,36 @@ python3 -I build/preview.py 8787                                          # http
 - `python3 -I build/sitemap.py` builds `sitemap.xml` and the page list in `llms.txt`, and updates each page’s structured data so it always matches the text: questions in `.faq` become FAQPage, boxes with `data-ydelse` become Service, and packages with a price in `data-pris` (e.g. `data-pris="1500"`) become Offer.
 - `python3 -I build/seo.py --streng` checks every page and fails if something is missing, if hreflang pairs do not point at each other, or if any `[KLADDE]` text is left. Run it before your first publish.
 - After your first publish: add the site in Google Search Console and Bing Webmaster Tools, and submit `https://your-domain/sitemap.xml`.
+
+## SEO once the site is online
+
+Some things can only be done once the site is live: checking the real address from outside, measuring speed, Google Search Console and Bing, Google Business Profile and local visibility. Paste this prompt into Claude in the project folder once the site is online – and again every three months:
+
+```text
+SEO review of my website, now that it is online. You work in the folder ~/Hjemmeside/<domain>. Same rules as before: explain each step in one sentence, show me every change in the preview, publish only when I write "publish", and never ask for passwords or codes in the chat.
+
+1. Run python3 -I build/seo.py --streng, and fix everything it finds.
+2. Check the real site from outside with curl: the front page, the subpages, /robots.txt, /sitemap.xml and /llms.txt must answer 200; http:// and www. must redirect to https://<domain>/ in one step; canonical and hreflang must point at each page's own address; and sitemap.xml may only contain pages that exist.
+3. Keywords: ask me what my customers type into Google to find me (3–5 phrases), and where I work. Then go through every page: one h1, headings in order, a title and description that contain the most important phrase in a natural way, alt text on every image, and links between the front page, Services, Prices and contact. Write only facts I have given you.
+4. Speed: run PageSpeed Insights (https://pagespeed.web.dev/) for the front page on mobile, and fix what is about images (size, format, width/height, lazy loading), fonts and layout shifts.
+5. Local visibility: if I have an address or an area, add LocalBusiness with name, address, phone and opening hours to the front page's structured data – only with facts I give you – and help me create or correct my Google Business Profile. I sign in myself.
+6. Google Search Console and Bing Webmaster Tools: help me verify the domain (you set the DNS record in Cloudflare once I have said yes), submit https://<domain>/sitemap.xml and request indexing of the front page. I sign in myself.
+7. The share card: check that og:image is 1200 × 630 and shows my own logo or picture, and that title and description look right when the page is shared.
+8. Finally write SEO.md with what you fixed, what is waiting (for example indexing), and 3–5 ideas for new pages or questions that answer what my customers search for. Remind me to run this prompt again in three months, when Search Console has data.
+```
+
+## Pictures
+
+Put the pictures in the chat or in the folder, and write for example: *“Add the 3 pictures I have put in the chat to the front page under “About”. Make them the same size and put them side by side.”*. Claude puts them in `assets/img/`, makes them smaller (at most 1600 px wide, WebP or JPEG), gives them `width`, `height`, `loading="lazy"` and alt text you approve, and uses the `billedraekke` class (Danish for picture row), which gives equal-sized pictures side by side and one at a time on mobile:
+
+```html
+<div class="billedraekke" style="--antal:3">
+  <figure><a href="/assets/img/workshop.webp" data-lysboks><img src="/assets/img/workshop.webp" width="1600" height="1200" loading="lazy" alt="The workshop seen from inside"></a><figcaption>The workshop</figcaption></figure>
+  …
+</div>
+```
+
+`--antal` is the number of pictures per row, and `--format` (e.g. `16/9`) sets the shape; the pictures are cropped neatly to the same size. A click opens the picture large (`data-lysboks`). Only use pictures you hold the rights to.
 
 ## Remember: how you publish
 

@@ -7,6 +7,8 @@ Dette er en skabelon. Claude udfylder den sammen med ejeren, når siden gøres t
 - Farver: [udfyldes, hex]. Skrifter: [udfyldes], selvhostet i assets/fonts/. Tone: [du/I, stemning]. Forbillede: [link].
 - Skriv kun fakta, ejeren har givet. Ingen 100 %-løfter. Kladder markeres [KLADDE]. Priser kun med tal, ejeren selv har givet.
 - SEO: hver side har egen titel (10–65 tegn) og beskrivelse (50–160 tegn); canonical, og:url og hreflang skal passe med sidens adresse. Struktureret data bygges af build/seo.py ud fra teksten – skriv den ikke i hånden.
+- Billeder: i assets/img/, højst 1600 px bredt (WebP eller JPEG; Mac: `sips -Z 1600`, ellers Python Pillow, hvis det findes), altid width, height, loading="lazy" (ikke på hero-billedet) og en alt-tekst, ejeren godkender. Flere billeder side om side: `<div class="billedraekke" style="--antal:3">` med `<figure>` (se README, »Billeder«). Kun billeder, ejeren har rettighederne til.
+- SEO, når siden er online: prompten i README, »SEO, når siden er online«.
 - CSP tillader ingen inline-scripts: JavaScript i assets/.
 - Efter ændringer: `python3 -I build/sitemap.py && sh bump.sh`, `python3 -I build/seo.py` og `cd site-worker && npm test` (Windows: `py` i stedet for `python3`).
 

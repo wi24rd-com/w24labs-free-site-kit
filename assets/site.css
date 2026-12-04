@@ -476,3 +476,12 @@ form.kontakt .chip.on, form.kontakt .chip[aria-pressed="true"] { background: rgb
 .priskort.fremhaevet { border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint), var(--skygge); }
 .maerke { position: absolute; top: -12px; left: 22px; margin: 0; padding: 4px 10px; border-radius: 999px; background: var(--mint); color: var(--sort); font: 700 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .pris-note { margin: 18px 0 0; }
+
+/* ═════════ Billedrække: lige store billeder side om side (ét ad gangen på mobil) ═════════
+   <div class="billedraekke" style="--antal:3"><figure><img …><figcaption>…</figcaption></figure>…</div> */
+.billedraekke { display: grid; grid-template-columns: repeat(var(--antal, 3), minmax(0, 1fr)); gap: 14px; margin: 28px 0; }
+@media (max-width: 680px) { .billedraekke { grid-template-columns: 1fr; } }
+.billedraekke figure { margin: 0; }
+.billedraekke a { display: block; border-radius: var(--r); }
+.billedraekke img { display: block; width: 100%; height: auto; aspect-ratio: var(--format, 4/3); object-fit: cover; border-radius: var(--r); border: 1px solid var(--linje); background: var(--flade); }
+.billedraekke figcaption { margin-top: 8px; font-size: .86rem; color: var(--daempet); }

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.png" width="100%" alt="W24Labs Free Site Kit – Your website. Run by a prompt. Serverless, secure by design, free."></p>
+
 # W24Labs Free Site Kit
 
 *English: see [README.en.md](README.en.md).*
@@ -54,6 +56,36 @@ python3 -I build/preview.py 8787                                        # http:/
 - `python3 -I build/seo.py --streng` tjekker alle sider og fejler, hvis der mangler noget, hvis hreflang-par ikke peger på hinanden, eller hvis der stadig står `[KLADDE]`. Kør det før første udgivelse.
 - Ny side? Kopiér en eksisterende (fx `ydelser/`), ret titel, beskrivelse, canonical og `og:url`, tilføj den i `assets/sider.json` og i menuen i `partials/`, og kør sitemap og tests.
 - Efter første udgivelse: tilføj sitet i Google Search Console og Bing Webmaster Tools, og indsend `https://dit-domæne/sitemap.xml`.
+
+## SEO, når siden er online
+
+Nogle ting kan først gøres, når siden er live: tjekke den rigtige adresse udefra, måle hastigheden, Google Search Console og Bing, Google Virksomhedsprofil og lokal synlighed. Sæt denne prompt ind i Claude i projektmappen, når siden er online – og igen hver tredje måned:
+
+```text
+SEO-gennemgang af min hjemmeside, nu hvor den er online. Du arbejder i mappen ~/Hjemmeside/<domæne>. Samme regler som før: forklar hvert trin med én sætning, vis mig hver ændring i forhåndsvisningen, udgiv kun, når jeg skriver "udgiv", og bed aldrig om adgangskoder eller koder i chatten.
+
+1. Kør python3 -I build/seo.py --streng, og ret alt, det finder.
+2. Tjek den rigtige side udefra med curl: forsiden, undersiderne, /robots.txt, /sitemap.xml og /llms.txt skal svare 200; http:// og www. skal sende videre til https://<domæne>/ med én omdirigering; canonical og hreflang skal pege på sidens egen adresse; og sitemap.xml må kun indeholde sider, der findes.
+3. Søgeord: spørg mig, hvad mine kunder skriver i Google for at finde mig (3–5 fraser), og hvor jeg arbejder. Gennemgå derefter hver side: én h1, overskrifter i rækkefølge, en titel og beskrivelse der rummer den vigtigste frase på en naturlig måde, alt-tekst på alle billeder, og links mellem forside, Ydelser, Priser og kontakt. Skriv kun fakta, jeg har givet.
+4. Hastighed: kør PageSpeed Insights (https://pagespeed.web.dev/) for forsiden på mobil, og ret det, der handler om billeder (størrelse, format, width/height, lazy loading), skrifter og layoutskift.
+5. Lokal synlighed: har jeg en adresse eller et område, så tilføj LocalBusiness med navn, adresse, telefon og åbningstider i forsidens strukturerede data – kun med oplysninger, jeg giver dig – og hjælp mig med at oprette eller rette min Google Virksomhedsprofil. Jeg logger selv ind.
+6. Google Search Console og Bing Webmaster Tools: hjælp mig med at bekræfte domænet (DNS-posten sætter du i Cloudflare, når jeg har sagt ja), indsende https://<domæne>/sitemap.xml og bede om indeksering af forsiden. Jeg logger selv ind.
+7. Delingskortet: tjek, at og:image er 1200 × 630 og viser mit eget logo eller billede, og at titel og beskrivelse ser rigtige ud, når siden deles.
+8. Skriv til sidst SEO.md med, hvad du har rettet, hvad der venter (fx indeksering), og 3–5 idéer til nye sider eller spørgsmål, der svarer på det, mine kunder søger efter. Mind mig om at køre denne prompt igen om tre måneder, når Search Console har data.
+```
+
+## Billeder
+
+Læg billederne i chatten eller i mappen, og skriv fx: *»Indsæt de 3 billeder, jeg har lagt i chatten, på forsiden under »Om os«. Gør dem lige store, og sæt dem ved siden af hinanden.«*. Claude lægger dem i `assets/img/`, gør dem mindre (højst 1600 px bredt, WebP eller JPEG), giver dem `width`, `height`, `loading="lazy"` og en alt-tekst, du godkender, og bruger klassen `billedraekke`, der giver lige store billeder side om side og ét ad gangen på mobil:
+
+```html
+<div class="billedraekke" style="--antal:3">
+  <figure><a href="/assets/img/vaerksted.webp" data-lysboks><img src="/assets/img/vaerksted.webp" width="1600" height="1200" loading="lazy" alt="Værkstedet set indefra"></a><figcaption>Værkstedet</figcaption></figure>
+  …
+</div>
+```
+
+`--antal` er antal billeder pr. række, og `--format` (fx `16/9`) bestemmer formatet; billederne beskæres pænt til samme størrelse. Klik åbner billedet stort (`data-lysboks`). Brug kun billeder, du selv har rettighederne til.
 
 ## Husk: sådan udgiver du
 

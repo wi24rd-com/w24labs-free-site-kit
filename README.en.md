@@ -58,7 +58,7 @@ python3 -I build/preview.py 8787                                          # http
 
 ### Your own design
 
-You do not have to use the kit's design. Ask Claude for something completely different, give it links to sites you think are great, or draw the page by hand, take a picture with your phone and put it in the chat. The `website-design` Skill tells Claude how to use a sketch and reference sites. Feel free to be inspired by other sites, but never copy a whole design or anyone else's text, pictures and logo. The promises still hold, whatever the design: the tests, `build/seo.py --streng`, the screen test, contrast and accessibility must be in order before you publish. Example prompts: [Get started](https://w24labs.com/en/get-started/#eget-design).
+You do not have to use the kit's design. Ask Claude for something completely different, give it links to sites you think are great, or draw the page by hand, take a picture with your phone and put it in the chat. The `website-design` Skill tells Claude how to use a sketch and reference sites. Feel free to be inspired by other sites, **but never copy a whole design or anyone else's text, pictures and logo.** The promises still hold, whatever the design: the tests, `build/seo.py --streng`, the screen test, contrast and accessibility must be in order before you publish. Example prompts: [Get started](https://w24labs.com/en/get-started/#eget-design).
 
 ## SEO
 

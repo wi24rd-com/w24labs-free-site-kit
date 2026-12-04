@@ -60,7 +60,7 @@ python3 -I build/preview.py 8787                                        # http:/
 
 ### Dit eget design
 
-Du behøver ikke bruge kittets design. Bed Claude om noget helt andet, giv links til sider, du synes er fede, eller tegn siden i hånden, tag et billede med telefonen, og læg det i chatten. Skill'en `hjemmeside-design` fortæller Claude, hvordan en skitse og forbilleder bruges. Lad dig gerne inspirere af andre sider, men kopiér aldrig et helt design eller andres tekster, billeder og logo. Løfterne gælder stadig, uanset designet: tests, `build/seo.py --streng`, skærmtesten og kontrast og tilgængelighed skal være i orden, før du udgiver. Eksempelprompts: [Kom i gang](https://w24labs.com/kom-i-gang/#eget-design).
+Du behøver ikke bruge kittets design. Bed Claude om noget helt andet, giv links til sider, du synes er fede, eller tegn siden i hånden, tag et billede med telefonen, og læg det i chatten. Skill'en `hjemmeside-design` fortæller Claude, hvordan en skitse og forbilleder bruges. Lad dig gerne inspirere af andre sider, **men kopiér aldrig et helt design eller andres tekster, billeder og logo.** Løfterne gælder stadig, uanset designet: tests, `build/seo.py --streng`, skærmtesten og kontrast og tilgængelighed skal være i orden, før du udgiver. Eksempelprompts: [Kom i gang](https://w24labs.com/kom-i-gang/#eget-design).
 
 ## SEO
 

@@ -41,7 +41,7 @@ Mac eller Windows, et Claude-abonnement med Claude-appen på computeren, en grat
 
 **Vores anbefaling: Claude Desktop.** Promptene er skrevet til Claude, og vi anbefaler Claude-appen til computeren ([hent den her](https://claude.com/download)). Claude Code er bygget ind som fanen Code: du vælger en mappe, og Claude læser filerne, retter dem og kører kommandoer med din tilladelse. Claude Design (designs og prototyper, i beta) ligger også i appen. Code-fanen kræver et betalt abonnement, fx Pro, mens du bygger siden, og når du vil ændre den. Siden kører videre uden. Den aktuelle pris står på [Kom i gang](https://w24labs.com/kom-i-gang/#det-skal-du-bruge).
 
-**Brug en password manager.** Har du ikke allerede en, så vælg en, før du opretter de nye konti. Den laver lange, tilfældige adgangskoder og kan gemme passkeys. Vælg en, der virker på både din computer og din telefon, så du altid har dem med, og slå to-faktor til på alle kontiene, gerne med en passkey. Vi anbefaler ikke et bestemt produkt.
+**Brug en password manager.** Det er et program, der husker dine adgangskoder for dig og laver lange, tilfældige koder, så du kun skal huske én. Du har måske allerede en: Adgangskoder på iPhone og Mac eller Google Adgangskodeadministrator i Chrome og på Android. Andre kendte er Bitwarden, Proton Pass og 1Password. Vi anbefaler ikke en bestemt og får ikke noget for at nævne dem. Vælg en, der virker på både din computer og din telefon, før du opretter de nye konti, og slå to-faktor til på alle kontiene, gerne med en passkey.
 
 *Ikke sponsoreret:* Vi er hverken sponsoreret eller betalt af Anthropic (Claude), Cloudflare, GitHub eller Resend. Vi anbefaler dem, fordi det er vores erfaring, at de virker bedst til netop den her opgave.
 

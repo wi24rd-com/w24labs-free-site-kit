@@ -35,6 +35,8 @@ The kit is an empty template with placeholders – not a finished site.
 
 Mac or Windows, a Claude subscription with the Claude app on your computer, free accounts with GitHub, Cloudflare and Resend, and a domain. Tools: git, Node.js (LTS), Python 3 and GitHub CLI (`gh`). On Windows, run the commands in Git Bash and use `py` instead of `python3`.
 
+**What does it cost?** Everything from us is free: the kit, the guide and the Skills, and the site can run on Cloudflare's free plan. Cloudflare's DNS is free, so the domain only costs its yearly fee at your registrar (which can also be Cloudflare, at cost price), and Claude costs a subscription while you build and change the site. You pay both directly to the providers, and we earn nothing on them.
+
 **Our recommendation: Claude Desktop.** The prompts are written for Claude, and we recommend the Claude app for your computer ([download it here](https://claude.com/download)). Claude Code is built in as the Code tab: you pick a folder, and Claude reads the files, changes them and runs commands with your permission. Claude Design (designs and prototypes, in beta) is in the app too. The Code tab needs a paid plan, such as Pro, while you build the site and whenever you want to change it. The site keeps running without it. The current price is on [Get started](https://w24labs.com/en/get-started/#det-skal-du-bruge).
 
 **Use a password manager.** If you do not already have one, choose one before you create the new accounts. It makes long, random passwords and can store passkeys. Choose one that works on both your computer and your phone, so you always have them with you, and turn on two-factor authentication on all the accounts, preferably with a passkey. We do not recommend a particular product.

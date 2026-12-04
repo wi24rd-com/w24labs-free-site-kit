@@ -37,6 +37,8 @@ Kittet er en tom skabelon med pladsholdere – ikke en færdig side.
 
 Mac eller Windows, et Claude-abonnement med Claude-appen på computeren, en gratis konto hos GitHub, Cloudflare og Resend, og et domæne. Værktøjer: git, Node.js (LTS), Python 3 og GitHub CLI (`gh`). På Windows køres kommandoerne i Git Bash, og `py` bruges i stedet for `python3`.
 
+**Hvad koster det?** Alt fra os er gratis: kittet, vejledningen og Skills, og siden kan køre på Cloudflares gratisplan. Cloudflares DNS er gratis, så et .dk-domæne koster kun årsprisen hos Punktum dk eller din forhandler (andre domæner kan også ligge hos Cloudflare til kostpris), og Claude koster et abonnement, mens du bygger og ændrer siden. Begge dele betaler du direkte til udbyderne, og vi tjener intet på dem.
+
 **Vores anbefaling: Claude Desktop.** Promptene er skrevet til Claude, og vi anbefaler Claude-appen til computeren ([hent den her](https://claude.com/download)). Claude Code er bygget ind som fanen Code: du vælger en mappe, og Claude læser filerne, retter dem og kører kommandoer med din tilladelse. Claude Design (designs og prototyper, i beta) ligger også i appen. Code-fanen kræver et betalt abonnement, fx Pro, mens du bygger siden, og når du vil ændre den. Siden kører videre uden. Den aktuelle pris står på [Kom i gang](https://w24labs.com/kom-i-gang/#det-skal-du-bruge).
 
 **Brug en password manager.** Har du ikke allerede en, så vælg en, før du opretter de nye konti. Den laver lange, tilfældige adgangskoder og kan gemme passkeys. Vælg en, der virker på både din computer og din telefon, så du altid har dem med, og slå to-faktor til på alle kontiene, gerne med en passkey. Vi anbefaler ikke et bestemt produkt.

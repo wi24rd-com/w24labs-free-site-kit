@@ -23,3 +23,8 @@ package.json
 package-lock.json
 .dev.vars
 NOTICE
+# Skærmtesten (build/skaermtest.py): virtuelt miljø og skærmbilleder
+.venv/
+skaermtest/
+# Skills til Claude (installeres i ~/.claude/skills eller hentes som zip fra w24labs.com)
+skills/

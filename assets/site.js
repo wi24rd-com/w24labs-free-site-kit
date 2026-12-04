@@ -10,7 +10,7 @@
   const en = (document.documentElement.lang || '').startsWith('en');
   const T = en
     ? { kopieret: 'Copied ✓', kopier: 'Copy', rtt: ' ms round trip', cookies: 'No cookies set by the site', md: 'Get this page as Markdown', tema: 'Switch theme', sektion: 'section', side: 'page', kopi: 'copy', handling: 'action' }
-    : { kopieret: 'Kopieret ✓', kopier: 'Kopiér', rtt: ' ms tur-retur', cookies: T.cookies, md: 'Hent denne side som Markdown', tema: 'Skift tema', sektion: 'sektion', side: 'side', kopi: 'kopiér', handling: 'handling' };
+    : { kopieret: 'Kopieret ✓', kopier: 'Kopiér', rtt: ' ms tur-retur', cookies: 'Ingen cookies sat af siden', md: 'Hent denne side som Markdown', tema: 'Skift tema', sektion: 'sektion', side: 'side', kopi: 'kopiér', handling: 'handling' };
 
   // ── Tema: knappen skifter mellem lyst og mørkt og husker valget.
   const temaKnap = $('#tema');

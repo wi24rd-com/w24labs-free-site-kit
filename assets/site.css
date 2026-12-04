@@ -82,7 +82,7 @@ code, kbd, .mono { font-family: var(--mono); }
 .mobilmenu-liste a { padding: .6rem .8rem; border-radius: 10px; text-decoration: none; font-weight: 500; }
 .mobilmenu-liste a:hover { background: var(--bg-2); }
 @media (max-width: 560px) { .kortet .knude .lille { display: none; } .konsol { padding: 18px; border-radius: 20px; } }
-@media (max-width: 920px) { .nav, .knap-kontakt, .kbd-tip { display: none; } .mobilmenu { display: block; } .topbar { margin-left: auto; } }
+@media (max-width: 920px) { .nav, .knap-kontakt, .kbd-tip { display: none; } .mobilmenu { display: block; position: static; } .topbar { margin-left: auto; position: relative; } .mobilmenu-liste { max-width: calc(100vw - 32px); } }
 
 /* ── Fælles byggeklodser ─────────────────────────────────── */
 section { position: relative; }

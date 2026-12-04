@@ -30,11 +30,16 @@ Kittet er en tom skabelon med pladsholdere – ikke en færdig side.
 - **Motoren:** én Cloudflare Worker, sikkerhedsheadere, Markdown til AI-agenter og strukturerede fejl.
 - **Kontaktformularen:** Turnstile, dobbelt opt-in, mail via Resend, højst 5 forsøg i minuttet, ubekræftede beskeder slettes efter 24 timer.
 - **Målinger:** live-segl for DNSSEC, CAA, SPF og DMARC og linjen »Siden kom til dig fra …«.
-- **Værktøjer:** `build/opsaet.py`, `build/preview.py`, `build/sitemap.py`, `build/seo.py`, `bump.sh` og 23 tests.
+- **Skills:** syv Skills til Claude i `skills/da/` og `skills/en/`: rette og udgive, design, tekst, SEO, sikkerhed, månedligt sundhedstjek og Huginn and Muninn (kun Mac).
+- **Værktøjer:** `build/opsaet.py`, `build/preview.py`, `build/sitemap.py`, `build/seo.py`, `build/skaermtest.py`, `bump.sh` og 23 tests.
 
 ## Det skal du bruge
 
 Mac eller Windows, et Claude-abonnement med Claude-appen på computeren, en gratis konto hos GitHub, Cloudflare og Resend, og et domæne. Værktøjer: git, Node.js (LTS), Python 3 og GitHub CLI (`gh`). På Windows køres kommandoerne i Git Bash, og `py` bruges i stedet for `python3`.
+
+**Vores anbefaling: Claude Desktop.** Promptene er skrevet til Claude, og vi anbefaler Claude-appen til computeren ([hent den her](https://claude.com/download)). Claude Code er bygget ind som fanen Code: du vælger en mappe, og Claude læser filerne, retter dem og kører kommandoer med din tilladelse. Claude Design (designs og prototyper, i beta) ligger også i appen. Code-fanen kræver et betalt abonnement, fx Pro.
+
+*Ikke sponsoreret:* Vi er hverken sponsoreret eller betalt af Anthropic (Claude), Cloudflare, GitHub eller Resend. Vi anbefaler dem, fordi det er vores erfaring, at de virker bedst til netop den her opgave.
 
 ## Gør den til din
 
@@ -56,6 +61,28 @@ python3 -I build/preview.py 8787                                        # http:/
 - `python3 -I build/seo.py --streng` tjekker alle sider og fejler, hvis der mangler noget, hvis hreflang-par ikke peger på hinanden, eller hvis der stadig står `[KLADDE]`. Kør det før første udgivelse.
 - Ny side? Kopiér en eksisterende (fx `ydelser/`), ret titel, beskrivelse, canonical og `og:url`, tilføj den i `assets/sider.json` og i menuen i `partials/`, og kør sitemap og tests.
 - Efter første udgivelse: tilføj sitet i Google Search Console og Bing Webmaster Tools, og indsend `https://dit-domæne/sitemap.xml`.
+
+## Skills til Claude
+
+`skills/` indeholder syv Skills – korte vejledninger, som Claude selv slår op i, når opgaven passer: `min-hjemmeside` (ret, vis og udgiv), `hjemmeside-design`, `hjemmeside-tekst`, `hjemmeside-seo`, `hjemmeside-sikkerhed`, `hjemmeside-sundhedstjek` og `huginn-muninn` (til det gratis Mac-program Huginn and Muninn; der er ingen Windows-udgave endnu). `skills/en/` har de samme på engelsk.
+
+```bash
+mkdir -p ~/.claude/skills && cp -R skills/da/* ~/.claude/skills/     # Code-fanen i Claude Desktop (Claude Code)
+```
+
+Til chatten i Claude-appen kan de hentes som zip på [Kom i gang](https://w24labs.com/kom-i-gang/#skills) og uploades under Customize → Skills. `skills/` er holdt ude af det, der udgives.
+
+## Skærmtest på telefon, tablet og computer
+
+`build/skaermtest.py` åbner alle sider i 7 størrelser – fra en lille telefon (360 px) til en stor skærm (1920 px) – tager skærmbilleder og finder typiske designfejl: vandret scroll, ting der stikker ud over kanten, billeder der mangler alt-tekst eller ikke kan hentes, JavaScript-fejl og sider, der ikke svarer 200. Som advarsler viser den for små knapper på telefon og tablet og meget lille tekst. Kør den, når du har gjort siden til din, før første udgivelse – og igen efter større ændringer af designet. Prompten til Claude står på [Kom i gang](https://w24labs.com/kom-i-gang/#skaermtest).
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install playwright && .venv/bin/python -m playwright install chromium   # én gang
+.venv/bin/python build/skaermtest.py                         # forhåndsvisningen, alle sider
+.venv/bin/python build/skaermtest.py --url https://firma.dk   # den rigtige side, efter udgivelse
+```
+
+På Windows: `py -m venv .venv`, og `.venv/Scripts/` i stedet for `.venv/bin/`. Skærmbilleder og rapport lægges i `skaermtest/`. Den mappe og `.venv/` er holdt ude af git og af det, der udgives.
 
 ## SEO, når siden er online
 

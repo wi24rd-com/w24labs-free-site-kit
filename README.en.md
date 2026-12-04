@@ -28,11 +28,16 @@ The kit is an empty template with placeholders – not a finished site.
 - **SEO:** a full `<head>` on every page (title, description, canonical, hreflang, Open Graph and Twitter card), sitemap.xml with language pairs, robots.txt, llms.txt for AI search, breadcrumbs as structured data, and automatic FAQ, service and price data (schema.org) built from the text on the page.
 - **Cloudflare Web Analytics:** cookie-free visitor statistics that switch on once you set your token (see below).
 - **Engine, contact form, measurements:** as in the Danish README – one Worker, security headers, Markdown for agents, double opt-in via Resend, live seals.
-- **Tools:** `build/opsaet.py` (setup), `build/preview.py`, `build/sitemap.py`, `build/seo.py`, `bump.sh` and 23 tests. The code comments are in Danish; Claude reads them fine.
+- **Skills:** seven Skills for Claude in `skills/en/` and `skills/da/`: changing and publishing, design, text, SEO, security, a monthly health check and Huginn and Muninn (Mac only).
+- **Tools:** `build/opsaet.py` (setup), `build/preview.py`, `build/sitemap.py`, `build/seo.py`, `build/skaermtest.py` (screen test), `bump.sh` and 23 tests. The code comments are in Danish; Claude reads them fine.
 
 ## What you need
 
 Mac or Windows, a Claude subscription with the Claude app on your computer, free accounts with GitHub, Cloudflare and Resend, and a domain. Tools: git, Node.js (LTS), Python 3 and GitHub CLI (`gh`). On Windows, run the commands in Git Bash and use `py` instead of `python3`.
+
+**Our recommendation: Claude Desktop.** The prompts are written for Claude, and we recommend the Claude app for your computer ([download it here](https://claude.com/download)). Claude Code is built in as the Code tab: you pick a folder, and Claude reads the files, changes them and runs commands with your permission. Claude Design (designs and prototypes, in beta) is in the app too. The Code tab needs a paid plan, such as Pro.
+
+*Not sponsored:* We are neither sponsored nor paid by Anthropic (Claude), Cloudflare, GitHub or Resend. We recommend them because in our experience they work best for exactly this job.
 
 ## Make it yours
 
@@ -53,6 +58,28 @@ python3 -I build/preview.py 8787                                          # http
 - `python3 -I build/sitemap.py` builds `sitemap.xml` and the page list in `llms.txt`, and updates each page’s structured data so it always matches the text: questions in `.faq` become FAQPage, boxes with `data-ydelse` become Service, and packages with a price in `data-pris` (e.g. `data-pris="1500"`) become Offer.
 - `python3 -I build/seo.py --streng` checks every page and fails if something is missing, if hreflang pairs do not point at each other, or if any `[KLADDE]` text is left. Run it before your first publish.
 - After your first publish: add the site in Google Search Console and Bing Webmaster Tools, and submit `https://your-domain/sitemap.xml`.
+
+## Skills for Claude
+
+`skills/` holds seven Skills – short guides that Claude looks up by itself when the task fits: `my-website` (change, preview and publish), `website-design`, `website-text`, `website-seo`, `website-security`, `website-health-check` and `huginn-muninn` (for the free Mac app Huginn and Muninn; there is no Windows version yet). `skills/da/` has the same in Danish.
+
+```bash
+mkdir -p ~/.claude/skills && cp -R skills/en/* ~/.claude/skills/     # the Code tab in Claude Desktop (Claude Code)
+```
+
+For the chat in the Claude app, download them as zip files on [Get started](https://w24labs.com/en/get-started/#skills) and upload them under Customize → Skills. `skills/` is kept out of what is published.
+
+## Screen test on phone, tablet and computer
+
+`build/skaermtest.py` opens every page in 7 sizes – from a small phone (360 px) to a large screen (1920 px) – takes screenshots and finds typical design mistakes: horizontal scrolling, things sticking out over the edge, pictures without alt text or that cannot load, JavaScript errors and pages that do not answer 200. As warnings it shows buttons that are too small on phone and tablet, and very small text. Run it once you have made the site your own, before your first publish – and again after bigger design changes. The prompt for Claude is on [Get started](https://w24labs.com/en/get-started/#skaermtest).
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install playwright && .venv/bin/python -m playwright install chromium   # once
+.venv/bin/python build/skaermtest.py                             # the preview, every page
+.venv/bin/python build/skaermtest.py --url https://example.com   # the real site, after publishing
+```
+
+On Windows: `py -m venv .venv`, and `.venv/Scripts/` instead of `.venv/bin/`. Screenshots and the report go in `skaermtest/`. That folder and `.venv/` are kept out of git and out of what is published.
 
 ## SEO once the site is online
 

@@ -98,7 +98,7 @@ On Windows: `py -m venv .venv`, and `.venv/Scripts/` instead of `.venv/bin/`. Sc
 Some things can only be done once the site is live: checking the real address from outside, measuring speed, Google Search Console and Bing, Google Business Profile and local visibility. Paste this prompt into Claude in the project folder once the site is online – and again every three months:
 
 ```text
-SEO review of my website, now that it is online. You work in the folder ~/Hjemmeside/<domain>. Same rules as before: explain each step in one sentence, show me every change in the preview, publish only when I write "publish", and never ask for passwords or codes in the chat.
+SEO review of my website, now that it is online. You work in the folder ~/Homepage/<domain>. Same rules as before: explain each step in one sentence, show me every change in the preview, publish only when I write "publish", and never ask for passwords or codes in the chat.
 
 1. Run python3 -I build/seo.py --streng, and fix everything it finds.
 2. Check the real site from outside with curl: the front page, the subpages, /robots.txt, /sitemap.xml and /llms.txt must answer 200; http:// and www. must redirect to https://<domain>/ in one step; canonical and hreflang must point at each page's own address; and sitemap.xml may only contain pages that exist.

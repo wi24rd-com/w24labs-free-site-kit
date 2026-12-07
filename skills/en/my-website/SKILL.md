@@ -5,7 +5,7 @@ description: Change, preview and publish my website, built on W24Labs Free Site 
 
 # My website
 
-The website lives in a folder under ~/Hjemmeside/ (the folder is named after the domain; on Windows C:\Users\<name>\Hjemmeside\). It is built on W24Labs Free Site Kit and is published through the owner's private GitHub repo to Cloudflare. The owner is not a programmer: explain in plain words, and show the result rather than the code.
+The website lives in a folder under ~/Homepage/ (the folder is named after the domain; on Windows C:\Users\<name>\Homepage\). It is built on W24Labs Free Site Kit and is published through the owner's private GitHub repo to Cloudflare. The owner is not a programmer: explain in plain words, and show the result rather than the code.
 
 The kit's code comments and some file and folder names are in Danish (for example `build/opsaet.py`, `ydelser/` = services, `priser/` = prices). That is expected. Answer the owner in the language they write in.
 
@@ -19,7 +19,7 @@ Use `website-design` for design choices, `website-text` for text, `website-seo` 
 
 ## Before you change anything
 
-1. Find the project folder under ~/Hjemmeside/. If there are several, ask which one.
+1. Find the project folder under ~/Homepage/. If there are several, ask which one.
 2. Read CLAUDE.md in the project folder. Its house rules (languages, colours, tone, fonts, what may appear on the site) come before everything else.
 3. Run `git status` and `git pull`, so you work on the newest version. If there are unpublished changes from last time, say so before you go on.
 
@@ -47,7 +47,7 @@ Use `website-design` for design choices, `website-text` for text, `website-seo` 
 3. Every command block starts with cd to the full path:
 
 ```bash
-cd "$HOME/Hjemmeside/<domain>" && git add -A && git commit -m "<short description>" && git push
+cd "$HOME/Homepage/<domain>" && git add -A && git commit -m "<short description>" && git push
 ```
 
 Cloudflare puts the new version live by itself within a minute or two. Ask the owner to open https://<domain>/ and check the change is there. Write a line in LOGBOG.md (the log) with the date and what was published.
